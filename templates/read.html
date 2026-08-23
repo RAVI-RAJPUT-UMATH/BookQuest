@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} &mdash; {{ t('read.open') }}{% endblock %}
+
+{% block content %}
+<div class="reader-shell {{ 'is-printable' if printable }}">
+  {% if printable %}
+    <div class="print-hint">
+      <strong>Save as PDF:</strong> press <kbd>Ctrl</kbd>+<kbd>P</kbd>
+      (<kbd>Cmd</kbd>+<kbd>P</kbd> on Mac) and choose
+      &ldquo;Save as PDF&rdquo; as the destination. The whole book is on this
+      page, and the app chrome is hidden when printing.
+      <a href="{{ url_for('read', volume_id=book.volume_id) }}">Back to paged reading</a>
+    </div>
+  {% endif %}
+
+  <header class="reader-bar">
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('book_detail', volume_id=book.volume_id) }}">&larr; {{ book.title }}</a>
+
+    {% if page_count > 1 %}
+      <div class="reader-pos">
+        <span class="muted">{{ t('read.page') }} {{ page + 1 }} {{ t('read.of') }} {{ page_count }}</span>
+        <div class="reader-track"><div class="reader-fill" style="width: {{ ((page + 1) / page_count * 100)|round|int }}%"></div></div>
+      </div>
+    {% endif %}
+
+    <div class="reader-tools">
+      <button class="btn btn-ghost btn-sm" data-font-step="-1" aria-label="Smaller text">A&minus;</button>
+      <button class="btn btn-ghost btn-sm" data-font-step="1" aria-label="Larger text">A+</button>
+      {% if book.download_url %}
+        <a class="btn btn-ghost btn-sm" href="{{ book.download_url }}" rel="noopener">{{ t('read.download') }}</a>
+      {% endif %}
+      {% if not printable and plan.mode == 'inline' %}
+        <a class="btn btn-ghost btn-sm"
+           href="{{ url_for('read', volume_id=book.volume_id, print=1) }}">Save as PDF</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if plan.mode == 'external' %}
+    <section class="reader-external">
+      <h1>{{ book.title }}</h1>
+      <p class="muted">{{ book.authors }}</p>
+      <p class="reader-note">{{ plan.message }}</p>
+      <p class="muted small">
+        We are not licensed to re-render this book's pages, so it opens on the
+        source's own site.
+      </p>
+      <a class="btn btn-primary btn-lg" href="{{ plan.url }}" target="_blank" rel="noopener noreferrer">
+        {{ t('read.external') }}
+      </a>
+    </section>
+
+  {% elif plan.mode == 'embed' %}
+    <section class="reader-embed">
+      <object data="{{ plan.url }}" type="application/pdf" aria-label="{{ book.title }}">
+        <p>
+          Your browser cannot display this PDF inline.
+          <a href="{{ plan.url }}" target="_blank" rel="noopener noreferrer">Open it directly</a>.
+        </p>
+      </object>
+      <p class="muted small">{{ plan.message }}</p>
+    </section>
+
+  {% else %}
+    <article class="reader-page" id="reader-body"
+             data-volume="{{ book.volume_id }}" data-page="{{ page }}"
+             data-page-count="{{ page_count }}">
+      {% if page == 0 %}
+        <h1 class="reader-title">{{ book.title }}</h1>
+        <p class="reader-author">{{ t('common.by') }} {{ book.authors }}</p>
+        {% if book.license %}<p class="reader-licence muted">{{ book.license }}</p>{% endif %}
+        <hr>
+      {% endif %}
+
+      {% if is_html %}
+        {{ body|safe }}
+      {% else %}
+        {% for para in body.split(PARA_BREAK) %}
+          {% if para.strip() %}<p>{{ para.strip() }}</p>{% endif %}
+        {% endfor %}
+      {% endif %}
+
+      {% if truncated and page + 1 == page_count %}
+        <p class="reader-note">
+          This text was truncated to keep the page small. Use the download link
+          for the complete book.
+        </p>
+      {% endif %}
+    </article>
+
+    <nav class="reader-nav" aria-label="Reader pages">
+      {% if page > 0 %}
+        <a class="btn btn-ghost" rel="prev"
+           href="{{ url_for('read', volume_id=book.volume_id, page=page-1) }}">&larr; {{ t('read.prev') }}</a>
+      {% else %}<span></span>{% endif %}
+
+      {% if page + 1 < page_count %}
+        <a class="btn btn-primary" rel="next"
+           href="{{ url_for('read', volume_id=book.volume_id, page=page+1) }}">{{ t('read.next') }} &rarr;</a>
+      {% else %}<span></span>{% endif %}
+    </nav>
+  {% endif %}
+
+  <footer class="reader-foot muted small">
+    {{ t('read.source') }}
+    {% for src in book.sources %}<span class="src-chip">{{ src }}</span>{% endfor %}
+    {% if book.license %}&middot; {{ book.license }}{% endif %}
+  </footer>
+</div>
+{% endblock %}

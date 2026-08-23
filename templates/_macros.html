@@ -1,0 +1,134 @@
+{# Reusable pieces shared by every page. #}
+
+{% macro stars(rating, size='sm') %}
+  {% set r = (rating or 0)|float %}
+  <span class="stars stars-{{ size }}" aria-label="Rated {{ r }} out of 5">
+    {% for i in range(1, 6) %}
+      {% if r >= i %}<span class="star is-full">&#9733;</span>
+      {% elif r >= i - 0.5 %}<span class="star is-half">&#9733;</span>
+      {% else %}<span class="star">&#9733;</span>{% endif %}
+    {% endfor %}
+  </span>
+{% endmacro %}
+
+
+{# A book cover card. `rec` is optional: pass it for recommendation cards so the
+   match score and the explanation render. #}
+{% macro book_card(book, shelved={}, rec=None) %}
+  {% set current = shelved.get(book.volume_id) %}
+  <article class="card {{ 'card-rec' if rec }}" data-volume="{{ book.volume_id }}">
+    <a class="card-cover" href="{{ url_for('book_detail', volume_id=book.volume_id) }}">
+      {# If a Google cover 404s at runtime, fall back to generated art rather
+         than a grey tile. onerror is cleared first so it cannot loop. #}
+      <img src="{{ book.thumbnail }}" alt="Cover of {{ book.title }}" loading="lazy"
+           onerror="this.onerror=null;this.src='{{ generated_cover(book.title, book.authors, book.volume_id) }}'">
+      {% if rec and rec.match %}<span class="match-badge" title="How well this fits your taste">{{ rec.match }}%</span>{% endif %}
+      {% if current %}<span class="shelf-badge shelf-{{ current }}">{{ shelves[current] }}</span>{% endif %}
+      {% if book.access_level == 'read_free' %}<span class="free-badge">{{ t('access.read_free') }}</span>{% endif %}
+    </a>
+
+    <div class="card-body">
+      <h3 class="card-title">
+        <a href="{{ url_for('book_detail', volume_id=book.volume_id) }}">{{ book.title }}</a>
+      </h3>
+      {% if book.title_native and book.title_roman and book.title_native != book.title_roman %}
+        <p class="card-alt-title" lang="hi">{{ book.title_roman }}</p>
+      {% endif %}
+      <p class="card-author">{{ book.authors }}{% if book.published_year %} &middot; {{ book.published_year }}{% endif %}</p>
+
+      {% if book.avg_rating %}
+        <div class="card-rating">
+          {{ stars(book.avg_rating) }}
+          <span class="muted">{{ book.avg_rating }}{% if book.ratings_count %} ({{ '{:,}'.format(book.ratings_count) }}){% endif %}</span>
+        </div>
+      {% endif %}
+
+      {% if book.blurb %}
+        <p class="card-blurb">{{ book.blurb }}</p>
+      {% endif %}
+
+      {% if rec and rec.reason %}
+        <p class="card-reason">{{ rec.reason }}</p>
+        <button class="link-btn" data-why="{{ book.volume_id }}">See the breakdown</button>
+      {% endif %}
+
+      <div class="card-actions">
+        {% if book.is_readable %}
+          <a class="btn btn-primary btn-sm read-btn"
+             href="{{ url_for('read', volume_id=book.volume_id) }}">{{ t('read.open') }}</a>
+        {% endif %}
+        <div class="shelf-picker" data-volume="{{ book.volume_id }}">
+          <button class="btn btn-ghost btn-sm shelf-trigger" aria-haspopup="true" aria-expanded="false">
+            {% if current %}{{ shelves[current] }}{% else %}Add to shelf{% endif %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="shelf-menu" hidden>
+            {% for key, label in shelves.items() %}
+              <button data-shelf="{{ key }}" class="{{ 'is-current' if current == key }}">{{ label }}</button>
+            {% endfor %}
+            {% if current %}<button data-shelf="remove" class="danger">Remove</button>{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+{% endmacro %}
+
+
+{# Horizontal row used in the library for shelved books with progress. #}
+{% macro library_row(item) %}
+  {% set total = item['page_count'] or 0 %}
+  {% set pct = ((item['current_page'] / total * 100)|round|int) if total else 0 %}
+  <article class="lib-row" data-volume="{{ item['volume_id'] }}">
+    <a class="lib-cover" href="{{ url_for('book_detail', volume_id=item['volume_id']) }}">
+      <img src="{{ item['thumbnail'] or generated_cover(item['title'], item['authors'], item['volume_id']) }}"
+           alt="Cover of {{ item['title'] }}" loading="lazy">
+    </a>
+
+    <div class="lib-main">
+      <h3><a href="{{ url_for('book_detail', volume_id=item['volume_id']) }}">{{ item['title'] }}</a></h3>
+      <p class="card-author">{{ item['authors'] }}</p>
+
+      {% if item['shelf'] == 'reading' %}
+        <div class="progress-block">
+          <div class="progress-track"><div class="progress-fill" style="width: {{ pct }}%"></div></div>
+          <form class="progress-form" data-volume="{{ item['volume_id'] }}">
+            <label class="sr-only" for="page-{{ item['id'] }}">Current page</label>
+            <input id="page-{{ item['id'] }}" type="number" name="current_page" min="0"
+                   {% if total %}max="{{ total }}"{% endif %}
+                   value="{{ item['current_page'] }}" class="page-input">
+            <span class="muted">{% if total %}of {{ total }} &middot; <b class="pct">{{ pct }}%</b>{% else %}pages read{% endif %}</span>
+            <button type="submit" class="btn btn-ghost btn-sm">Update</button>
+          </form>
+        </div>
+      {% elif item['shelf'] == 'finished' %}
+        <div class="rate-block" data-volume="{{ item['volume_id'] }}">
+          <span class="muted">Your rating</span>
+          <div class="star-input" role="radiogroup" aria-label="Rate this book">
+            {% for n in range(1, 6) %}
+              <button type="button" role="radio" data-value="{{ n }}"
+                      aria-checked="{{ 'true' if item['rating'] == n else 'false' }}"
+                      class="{{ 'is-on' if item['rating'] and item['rating'] >= n }}">&#9733;</button>
+            {% endfor %}
+          </div>
+          {% if item['finished_at'] %}<span class="muted">Finished {{ item['finished_at'] }}</span>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="lib-side">
+      <div class="shelf-picker" data-volume="{{ item['volume_id'] }}">
+        <button class="btn btn-ghost btn-sm shelf-trigger" aria-haspopup="true" aria-expanded="false">
+          {{ shelves[item['shelf']] }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="shelf-menu" hidden>
+          {% for key, label in shelves.items() %}
+            <button data-shelf="{{ key }}" class="{{ 'is-current' if item['shelf'] == key }}">{{ label }}</button>
+          {% endfor %}
+          <button data-shelf="remove" class="danger">Remove</button>
+        </div>
+      </div>
+    </div>
+  </article>
+{% endmacro %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card with context %}
+{% block title %}{{ t('nav.free') }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>{{ t('nav.free') }}</h2>
+      <p class="muted">
+        Complete books you can open right here &mdash; public domain and openly
+        licensed only. Nothing on this page is a sample or a preview.
+      </p>
+    </div>
+    <div class="facet-row" role="group" aria-label="{{ t('facet.language') }}">
+      {% for code, label in languages %}
+        <a class="chip-btn {{ 'is-on' if language == code }}"
+           href="{{ url_for('free_books', lang=code) if code else url_for('free_books') }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if results %}
+    <div class="grid">
+      {% for book in results %}{{ book_card(book, shelved) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Nothing loaded</h2>
+      <p>
+        The open-text sources (Project Gutenberg, Internet Archive) are slow and
+        occasionally unreachable. Reload in a moment &mdash; results are cached
+        for 24 hours once they arrive.
+      </p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Back to discover</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

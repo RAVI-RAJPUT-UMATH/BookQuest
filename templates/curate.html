@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Curated catalogue &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Curated catalogue</h2>
+      <p class="muted">
+        Books the free APIs cover badly &mdash; state-board textbooks, coaching
+        publications, regional editions. These are searched first and pinned to
+        the top of every result page.
+      </p>
+    </div>
+  </div>
+
+  <form method="post" class="curate-form">
+    <div class="curate-grid">
+      <label class="span2">Title <span class="req">*</span>
+        <input name="title" required autofocus placeholder="Concepts of Physics Part 1">
+      </label>
+      <label class="span2">Subtitle
+        <input name="subtitle" placeholder="For JEE and NEET aspirants">
+      </label>
+      <label class="span2">Authors <span class="muted">(comma separated)</span>
+        <input name="authors" placeholder="H. C. Verma">
+      </label>
+      <label>Publisher
+        <input name="publisher" placeholder="Bharati Bhawan">
+      </label>
+      <label>Edition
+        <input name="edition" placeholder="2024 reprint">
+      </label>
+      <label>Year
+        <input name="year" type="number" min="1400" max="2100" placeholder="2024">
+      </label>
+      <label>Pages
+        <input name="page_count" type="number" min="0" placeholder="480">
+      </label>
+      <label>ISBN-13
+        <input name="isbn13" placeholder="9788177091878">
+      </label>
+      <label>ISBN-10
+        <input name="isbn10">
+      </label>
+      <label>Language
+        <input name="language" value="en">
+      </label>
+      <label>Categories <span class="muted">(pipe separated)</span>
+        <input name="categories" placeholder="Physics|Textbook|JEE">
+      </label>
+      <label class="span2">Cover image URL
+        <input name="cover_url" type="url" placeholder="https://...">
+      </label>
+      <label class="span2">Buy / info link
+        <input name="buy_link" type="url" placeholder="https://...">
+      </label>
+      <label class="span4">Description
+        <textarea name="description" rows="3"
+                  placeholder="Two or three sentences. Shown on cards and the detail page."></textarea>
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary">Add to catalogue</button>
+  </form>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><h2>{{ rows|length }} curated book{{ '' if rows|length == 1 else 's' }}</h2></div>
+  </div>
+
+  {% if rows %}
+    <div class="table-scroll">
+      <table class="curate-table">
+        <thead>
+          <tr><th>Title</th><th>Authors</th><th>Publisher</th><th>Year</th><th>ISBN-13</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td><strong>{{ row['title'] }}</strong>
+                {% if row['subtitle'] %}<br><span class="muted">{{ row['subtitle'] }}</span>{% endif %}
+              </td>
+              <td>{{ row['authors'] or '—' }}</td>
+              <td>{{ row['publisher'] or '—' }}</td>
+              <td>{{ row['year'] or '—' }}</td>
+              <td><code>{{ row['isbn13'] or '—' }}</code></td>
+              <td>
+                <form method="post" action="{{ url_for('curate_delete', row_id=row['id']) }}">
+                  <button class="link-btn danger" type="submit">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Nothing curated yet</h2>
+      <p>Add the textbooks your students ask for that search cannot find.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

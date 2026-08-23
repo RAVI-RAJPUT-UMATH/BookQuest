@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set is_register = mode == 'register' %}
+
+{% block title %}{{ 'Create account' if is_register else 'Sign in' }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h1>{{ 'Start your shelf' if is_register else 'Welcome back' }}</h1>
+    <p class="muted">
+      {% if is_register %}A username and password is all it takes. No email, no verification.
+      {% else %}Sign in to see your library and recommendations.{% endif %}
+    </p>
+
+    <form method="post" class="auth-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required minlength="3"
+             autocomplete="username" autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required minlength="6"
+             autocomplete="{{ 'new-password' if is_register else 'current-password' }}">
+
+      <button type="submit" class="btn btn-primary btn-lg">
+        {{ 'Create my account' if is_register else 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="auth-alt">
+      {% if is_register %}
+        Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+      {% else %}
+        New here? <a href="{{ url_for('register') }}">Create an account</a>
+      {% endif %}
+    </p>
+  </div>
+
+  <aside class="auth-aside">
+    <h2>What you get</h2>
+    <ul class="tick-list">
+      <li>Three shelves: want to read, reading, finished</li>
+      <li>Page-by-page progress with a reading streak</li>
+      <li>Recommendations that explain their reasoning</li>
+      <li>A yearly goal and a genre breakdown</li>
+    </ul>
+  </aside>
+</section>
+{% endblock %}

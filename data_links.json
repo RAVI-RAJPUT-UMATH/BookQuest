@@ -1,0 +1,792 @@
+[
+ {
+  "url": "https://manybooks.net/titles/anonetext04arne110.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/120913/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vernejul3351633516-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/148502/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext96atcor11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122231/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/sabatinietext99cpbld11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/126654/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext01clptr10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123852/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/heyergother08black_moth.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142520/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vernejulother07antarctic_mystery.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/138689/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext98cmars12.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122233/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/kinglother10stinging_tree.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/148161/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dumasalpetext01ironm11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124086/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/shearother07all_things_are_lights.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/138770/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/inlojother09delver_magic.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/145745/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/collingwoodh2445424454.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/139928/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext93tarz211.html",
+  "alive": false,
+  "read_url": ""
+ },
+ {
+  "url": "https://manybooks.net/titles/nortona1914519145.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/130676/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/stevensonro421421.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/131518/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/cooperjaetext97mohic10.html",
+  "alive": false,
+  "read_url": ""
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext96tlttf11.html",
+  "alive": false,
+  "read_url": ""
+ },
+ {
+  "url": "https://manybooks.net/titles/the-trials-of-the-core",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/259931/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/induction",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/232731/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/fire-water",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/252976/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/bronze-magic",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/252941/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/marked",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/247821/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dillon-hunt-and-the-desert-oasis-resort",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/240236/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/swiftjonetext97gltrv10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121056/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/buchanjoetext9639stp10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122133/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/defoedanetext96rbcru10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122925/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dumasalpetext98crsto12.html",
+  "alive": false,
+  "read_url": ""
+ },
+ {
+  "url": "https://manybooks.net/titles/sheamother09seven_swords.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/143987/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/howardrother07hour_of_the_dragon.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/137167/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext93tarz311.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122232/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/smithee2089820898.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136562/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonjaetext97cwolf10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/125160/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/buchanjoetext96gmntl10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122127/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/nortona1965119651-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/135325/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/mcculleyjother07Curse_of_Capistrano.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136696/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/ballantyetext96coril10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121624/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3483134831.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149739/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/inlojother09delver_magic_2.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/145753/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hornungeetext99dmtnt10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124375/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/inlojother09delver_magic_3.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/145754/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/ormondroyde2792227922-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/143188/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burroughseetext94lcont10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122237/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/mcneilehother08bull-dog_drummond.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142179/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/kiplingretext00cptcr11a.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124829/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/scottwal70257025.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/135294/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3444134441.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149370/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/baumlfra2445924459.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/139938/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vernejuletext9480day11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/127650/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dunnjaother10Treasure_of_Atlantis.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146002/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/burtonrietext0221001108.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121074/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/pyleernietext972rbnh10.html",
+  "alive": false,
+  "read_url": ""
+ },
+ {
+  "url": "https://manybooks.net/titles/leblancm2809328093-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/143347/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dumasalpetext983musk11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123182/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/stevensonroetext97blcka10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/127159/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/stringera3364533645-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149376/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vanderco3492834928.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149826/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/malothec2510225102-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/140622/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonjaother07Hearts_of_Three.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136635/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonjaetext96bdlit10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/125139/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext048nctl10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123844/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext01bnita10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123847/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dumasalpetext97tbtlp10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/195412/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/doyleart2615326153-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/141597/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonjaetext95badam10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/125138/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/chambers2844028440-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/143677/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/gibbsg2568925689-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/141114/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/baumlfraetext9709woz10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121812/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/halljenn2481124811-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/148417/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3459234592.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149520/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/adamssamhother09flying_death.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/143836/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonjaetext96llife10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/125150/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vancelou3102131021-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146165/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/macgrath1735917359-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/131677/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/baumlfraetext9707woz11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121810/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/englandgetext05drkdw10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123304/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/sinclairb1122311223-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136675/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/buchanjoetext03hntng11.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/122128/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/amundsenetext038tsp1210.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121457/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/rainewil2743627436-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142723/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/orczybaretext048repa10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/126006/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/smollettetext03thdvn10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/127050/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/doyleartetext01nigel10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123110/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/allengra3097030970-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146115/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/doyleart12551255512555.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/129105/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/rainewiletext99bkcnr10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/126425/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/mundytaletext04kkhyb10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/125868/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/blackwoo10891089710897-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/130579/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/zerbejs2276622766-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/138459/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/kingsleychetext99wstho10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124823/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/homeretext02iliab10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124337/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/whiteelother08spiral_staircase.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142116/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3440334403.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149342/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext04prlma10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123872/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext01mstar10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123870/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/chambers2665126651-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142052/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/rinehartetext01llkng10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/126536/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/falknerj10741074310743-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/128449/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/mitfordb2747627476-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/142747/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/orczybarother07Beau_Brocade.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136554/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/davisric78847884.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/144690/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/vancelou3230232302-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/147406/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/herveyh3481334813-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149716/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/smithdm1853818538-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/134154/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/tracylouother09his_unknown_wife.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/145312/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/curwoodj1132811328-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/133466/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/queuxwilother08mysterious_three.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/140345/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/goodwinh3040130401.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/145533/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3455234552-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149486/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/leinsterm2945529455-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/144599/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3439534395-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149336/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haweschaother08Great_Quest_newbery.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/139979/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/masonaew10751075510755-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/128452/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hortonm3138031380-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146547/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/londonja2197021970-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/137634/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3468934689-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149626/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/haggardhetext02ncklc10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123883/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/curwoodj1069610696.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/133464/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/curwoodj1008410084-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/132893/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/mayne-reidc3591335913.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/150725/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hentyga2198621986-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/137660/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/snellr2153921539.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/137206/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3459134591-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149519/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/marcossoniother0825569-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/140986/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/blainejo2884928849-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/144048/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/goodwinh3203832038-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/147152/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/farnoljeetext04brhgw10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123342/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hutchesonj2110421104.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136789/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hamiltone3231732317.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/147419/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/beachrexetext04hrtft10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/121824/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/rainewil1952719527-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/134034/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/sageaother08GILBLAS.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/140120/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/bartongother10Strange_Adventures_of_Bromley_Barnes.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146224/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/barrettfr3447634476-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149452/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/hewesadother08Spice_and_the_Devils_Cave.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/141293/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/rainewil2275222752-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/138452/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/ballantyother07Madman_and_the_Pirate.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/137184/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/sabatinietext98wldng10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136331/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/algerh2401324013-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/139523/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/kynepeteetext04lnchc10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/124875/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/newcomba3142631426.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/146586/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/dickensc2376523765-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/139352/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/fenng2130421304.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/136946/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/malothec13791379313793-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/129821/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/flemingmetext01mdnqn10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/123406/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/blainejo3226932269-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/147366/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/stockleyc2256822568-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/138298/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/buchanjo1704717047-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/132189/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/galez13731373113731-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/129766/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/stephens0r3465034650-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149586/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/portergeetext94freck10.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/126360/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wallaceedga2503825038-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/140545/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/wirtm3468234682-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/149621/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/ellisedw2585925859-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/141284/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/bowerbm1213912139-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/134200/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/sienkiewother10deluge.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/148584/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/lauta1976519765-8.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/135452/read"
+ },
+ {
+  "url": "https://manybooks.net/titles/weinbaumsother08Proteus_Island.html",
+  "alive": true,
+  "read_url": "https://manybooks.net/book/141375/read"
+ }
+]

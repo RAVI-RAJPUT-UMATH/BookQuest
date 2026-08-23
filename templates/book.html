@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card, stars with context %}
+
+{% block title %}{{ book.title }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<article class="detail">
+  <div class="detail-hero">
+    <div class="detail-cover">
+      <img src="{{ book.thumbnail }}" alt="Cover of {{ book.title }}"
+           onerror="this.onerror=null;this.src='{{ generated_cover(book.title, book.authors, book.volume_id) }}'">
+    </div>
+
+    <div class="detail-info">
+      <h1>{{ book.title }}</h1>
+      {% if book.subtitle %}<p class="detail-subtitle">{{ book.subtitle }}</p>{% endif %}
+      <p class="detail-author">{{ book.authors }}</p>
+
+      <div class="detail-meta">
+        {% if book.avg_rating %}
+          <span class="meta-pill">{{ stars(book.avg_rating) }} {{ book.avg_rating }}/5
+            {% if book.ratings_count %}<span class="muted">&middot; {{ '{:,}'.format(book.ratings_count) }} ratings</span>{% endif %}
+          </span>
+        {% endif %}
+        {% if book.page_count %}<span class="meta-pill">{{ book.page_count }} pages</span>{% endif %}
+        {% if book.published_year %}<span class="meta-pill">{{ book.published_year }}</span>{% endif %}
+        {% if book.publisher %}<span class="meta-pill">{{ book.publisher }}</span>{% endif %}
+        {% if book.access_label %}
+          <span class="meta-pill access-{{ book.access_level }}">{{ book.access_label }}</span>
+        {% endif %}
+        {% if book.license %}<span class="meta-pill">{{ book.license }}</span>{% endif %}
+      </div>
+
+      {% if book.categories %}
+        <div class="taste-chips">
+          {% for cat in book.categories %}<span class="chip">{{ cat }}</span>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="detail-actions">
+        <div class="shelf-picker" data-volume="{{ book.volume_id }}">
+          <button class="btn btn-primary shelf-trigger" aria-haspopup="true" aria-expanded="false">
+            {% if item %}On shelf: {{ shelves[item['shelf']] }}{% else %}Add to my shelf{% endif %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="shelf-menu" hidden>
+            {% for key, label in shelves.items() %}
+              <button data-shelf="{{ key }}" class="{{ 'is-current' if item and item['shelf'] == key }}">{{ label }}</button>
+            {% endfor %}
+            {% if item %}<button data-shelf="remove" class="danger">Remove</button>{% endif %}
+          </div>
+        </div>
+        {% if book.is_readable %}
+          <a href="{{ url_for('read', volume_id=book.volume_id) }}" class="btn btn-primary">
+            {{ t('read.open') }}
+          </a>
+        {% endif %}
+
+
+
+        {% if book.preview_link %}
+          {# Labelled by what the link actually leads to. Saying "Preview" on a
+             volume Google has never scanned sends people to an empty reader. #}
+          <a href="{{ book.preview_link }}" target="_blank" rel="noopener noreferrer"
+             class="btn btn-ghost"
+             title="{% if book.is_readable %}Opens the book on the source's site{% else %}Opens the catalogue record - not a download{% endif %}">
+            {{ book.outbound_label }}
+          </a>
+        {% endif %}
+      </div>
+
+      {% if book.formats or book.download_url or book.is_readable %}
+        <section class="get-book">
+          <h3>Get this book</h3>
+          <p class="muted">
+            Only what the source actually publishes is listed. Formats differ
+            sharply &mdash; Project Gutenberg has no PDF at all, dBooks has only
+            PDF.
+          </p>
+
+          {# Fall back to download_url when a source sets one without
+             populating `formats`, so a real file is never left unlinked. #}
+          {% set files = book.formats or ([{'kind': 'file', 'label': 'Download',
+               'url': book.download_url, 'note': ''}] if book.download_url else []) %}
+
+          <div class="format-row">
+            {% for fmt in files %}
+              {# Some sources sign these links per request, so they are minted
+                 fresh on each view rather than cached. #}
+              <a class="format-btn" href="{{ fmt.url }}" rel="noopener"
+                 target="_blank" download>
+                <span class="format-kind">{{ fmt.label }}</span>
+                {% if fmt.note %}<span class="format-note">{{ fmt.note }}</span>{% endif %}
+              </a>
+            {% endfor %}
+
+            {% if book.read_format in ('text', 'html') %}
+              {# No PDF upstream? The browser can still make one from the full
+                 text via Print -> Save as PDF. #}
+              <a class="format-btn format-print"
+                 href="{{ url_for('read', volume_id=book.volume_id, print=1) }}">
+                <span class="format-kind">PDF</span>
+                <span class="format-note">Print view &rarr; Save as PDF</span>
+              </a>
+            {% endif %}
+          </div>
+
+          {% if not files and book.read_format not in ('text', 'html') %}
+            <p class="muted small">
+              This source offers no downloadable file for this book.
+            </p>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      {% if availability and not book.is_readable %}
+        <section class="avail-panel" data-volume="{{ book.volume_id }}">
+          <h3 class="avail-heading">{{ availability.heading }}</h3>
+          <p class="avail-note">{{ availability.note }}</p>
+          {% if availability.extra %}
+            <p class="avail-note">{{ availability.extra }}</p>
+          {% endif %}
+
+          {% if availability.can_search_alternatives %}
+            <button class="btn btn-ghost btn-sm" data-find-alternatives>
+              {{ availability.search_label }}
+            </button>
+            <div class="avail-results" hidden></div>
+          {% endif %}
+        </section>
+      {% endif %}
+
+      {% if item and item['shelf'] == 'reading' %}
+        {% set total = item['page_count'] or book.page_count or 0 %}
+        {% set pct = ((item['current_page'] / total * 100)|round|int) if total else 0 %}
+        <div class="progress-panel">
+          <h3>Your progress</h3>
+          <div class="progress-track"><div class="progress-fill" style="width: {{ pct }}%"></div></div>
+          <form class="progress-form" data-volume="{{ book.volume_id }}">
+            <label for="detail-page">On page</label>
+            <input id="detail-page" type="number" name="current_page" min="0"
+                   {% if total %}max="{{ total }}"{% endif %}
+                   value="{{ item['current_page'] }}" class="page-input">
+            <span class="muted">{% if total %}of {{ total }} &middot; <b class="pct">{{ pct }}%</b>{% endif %}</span>
+            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+          </form>
+        </div>
+      {% endif %}
+
+      {% if item and item['shelf'] == 'finished' %}
+        <div class="review-panel" data-volume="{{ book.volume_id }}">
+          <h3>Your review</h3>
+          <div class="star-input" role="radiogroup" aria-label="Rate this book">
+            {% for n in range(1, 6) %}
+              <button type="button" role="radio" data-value="{{ n }}"
+                      aria-checked="{{ 'true' if item['rating'] == n else 'false' }}"
+                      class="{{ 'is-on' if item['rating'] and item['rating'] >= n }}">&#9733;</button>
+            {% endfor %}
+          </div>
+          <textarea class="review-text" rows="4"
+                    placeholder="What stayed with you?">{{ item['review'] or '' }}</textarea>
+          <button class="btn btn-primary btn-sm" data-save-review>Save review</button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if book.description %}
+    <section class="detail-section">
+      <h2>About this book</h2>
+      <div class="prose clamped" id="description">{{ book.description|safe }}</div>
+      <button class="link-btn" data-expand="description">Read more</button>
+    </section>
+  {% endif %}
+
+  {% if similar %}
+    <section class="detail-section">
+      <h2>More like this</h2>
+      <p class="muted">Scored on shared genres, author overlap, length and era.</p>
+      <div class="grid">
+        {% for rec in similar %}{{ book_card(rec.book, shelved, rec=rec) }}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}

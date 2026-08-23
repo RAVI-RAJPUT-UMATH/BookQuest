@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Reading stats &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Your reading year</h2>
+      <p class="muted">
+        {% if stats.on_track %}You are on pace for your goal.
+        {% elif stats.books_behind %}You are {{ stats.books_behind }} book{{ '' if stats.books_behind == 1 else 's' }} behind pace.
+        {% else %}Log some pages to start tracking pace.{% endif %}
+      </p>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card stat-goal">
+      <div class="goal-ring" style="--pct: {{ stats.goal_percent }}">
+        <span class="goal-num">{{ stats.finished_this_year }}</span>
+        <span class="goal-of">of {{ stats.yearly_goal }}</span>
+      </div>
+      <div class="stat-meta">
+        <h3>Yearly goal</h3>
+        <p class="muted">{{ stats.goal_percent }}% complete</p>
+        <form class="goal-form">
+          <label for="goal-input" class="sr-only">Books per year</label>
+          <input id="goal-input" type="number" min="1" max="365" value="{{ stats.yearly_goal }}" class="page-input">
+          <button type="submit" class="btn btn-ghost btn-sm">Set goal</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="stat-tiles">
+      <div class="stat-tile">
+        <span class="tile-num">{{ stats.streak }}</span>
+        <span class="tile-label">day streak</span>
+        <span class="tile-sub muted">best: {{ stats.longest_streak }}</span>
+      </div>
+      <div class="stat-tile">
+        <span class="tile-num">{{ '{:,}'.format(stats.pages_this_year) }}</span>
+        <span class="tile-label">pages this year</span>
+        <span class="tile-sub muted">{{ '{:,}'.format(stats.pages_total) }} all time</span>
+      </div>
+      <div class="stat-tile">
+        <span class="tile-num">{{ stats.total_books }}</span>
+        <span class="tile-label">books shelved</span>
+        <span class="tile-sub muted">{{ stats.shelf_counts.reading }} in progress</span>
+      </div>
+      <div class="stat-tile">
+        <span class="tile-num">{{ stats.avg_rating or '&mdash;'|safe }}</span>
+        <span class="tile-label">your avg rating</span>
+        <span class="tile-sub muted">{{ stats.shelf_counts.finished }} finished</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div><h2>Reading activity</h2>
+    <p class="muted">Pages logged over the last six months. Darker means more pages.</p></div></div>
+  <div class="heatmap" role="img" aria-label="Daily reading activity heatmap">
+    {% set peak = (calendar | map(attribute='pages') | max) or 1 %}
+    {% for day in calendar %}
+      {% set level = 0 if day.pages == 0 else (1 + (day.pages / peak * 3)|round|int) %}
+      <span class="hm-cell hm-{{ level if level <= 4 else 4 }}"
+            title="{{ day.date }}: {{ day.pages }} pages"></span>
+    {% endfor %}
+  </div>
+  <div class="heatmap-legend">
+    <span class="muted">Less</span>
+    <span class="hm-cell hm-0"></span><span class="hm-cell hm-1"></span>
+    <span class="hm-cell hm-2"></span><span class="hm-cell hm-3"></span>
+    <span class="hm-cell hm-4"></span>
+    <span class="muted">More</span>
+  </div>
+</section>
+
+{% if stats.genres %}
+<section class="section">
+  <div class="section-head"><div><h2>What you read</h2>
+    <p class="muted">Genre mix across every shelved book.</p></div></div>
+  <div class="bars">
+    {% for genre in stats.genres %}
+      <div class="bar-row">
+        <span class="bar-label">{{ genre.name }}</span>
+        <div class="bar-track"><div class="bar-fill" style="width: {{ genre.percent }}%"></div></div>
+        <span class="bar-value muted">{{ genre.count }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

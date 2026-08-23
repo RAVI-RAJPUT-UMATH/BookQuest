@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found &mdash; BookQuest{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="empty-state">
+    <h2>That page does not exist</h2>
+    <p>The link may be old, or the book may have been removed.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to discover</a>
+  </div>
+</section>
+{% endblock %}

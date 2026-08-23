@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card with context %}
+
+{% block title %}{{ query or 'Search' }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  {% if query %}
+    <div class="section-head">
+      <div>
+        <h2>Results for &ldquo;{{ query }}&rdquo;</h2>
+        <p class="muted">
+          {{ results|length }} book{{ '' if results|length == 1 else 's' }} found
+          {%- if meta and meta.sources %}
+            <span class="source-note">
+              &middot;
+              {%- if meta.cached %} from cache
+              {%- else %}
+                {% for name, state in meta.sources.items() %}
+                  <span class="src-chip src-{{ state }}" title="{{ source_labels.get(name, name) }}: {{ state }}">{{ source_labels.get(name, name) }}</span>
+                {% endfor %}
+                in {{ meta.elapsed }}s
+              {%- endif %}
+            </span>
+          {%- endif %}
+        </p>
+      </div>
+      <form method="get" action="{{ url_for('search_page') }}" class="facet-form">
+        <input type="hidden" name="q" value="{{ query }}">
+
+        <label for="lang" class="sr-only">{{ t('facet.language') }}</label>
+        <select name="lang" id="lang" onchange="this.form.submit()">
+          {% for code, label in languages %}
+            <option value="{{ code }}" {{ 'selected' if language == code }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <label class="switch">
+          <input type="checkbox" name="free" value="1" {{ 'checked' if free_only }}
+                 onchange="this.form.submit()">
+          <span>{{ t('facet.access.free') }}</span>
+        </label>
+
+        <label for="sort" class="sr-only">Sort</label>
+        <select name="sort" id="sort" onchange="this.form.submit()">
+          <option value="relevance" {{ 'selected' if sort == 'relevance' }}>Most relevant</option>
+          <option value="newest" {{ 'selected' if sort == 'newest' }}>Newest first</option>
+        </select>
+      </form>
+    </div>
+
+    {% if results %}
+      {% if meta and meta.facets %}
+        <div class="facet-summary muted">
+          {% for level, count in meta.facets.access.items() %}
+            <span class="src-chip">{{ access_labels.get(level, level) }} {{ count }}</span>
+          {% endfor %}
+          {% for lang, count in meta.facets.languages.items() %}
+            <span class="src-chip">{{ lang }} {{ count }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="grid">
+        {% for book in results %}{{ book_card(book, shelved) }}{% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>Nothing matched &ldquo;{{ query }}&rdquo;</h2>
+        <p>Try a shorter phrase, or search by author instead of title.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Back to discover</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      <h2>What are you looking for?</h2>
+      <p>Search a title, an author, or a subject in the bar above.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

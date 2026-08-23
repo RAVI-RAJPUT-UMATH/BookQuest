@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card with context %}
+
+{% block title %}BookQuest &mdash; know what to read next{% endblock %}
+
+{% block content %}
+
+{% if not g.user %}
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Explainable book recommendations</p>
+    <h1>Stop wondering<br><em>what to read next.</em></h1>
+    <p class="hero-sub">
+      Shelve the books you love. BookQuest learns your taste, suggests what fits,
+      and always tells you <strong>why</strong> &mdash; no black box, no bestseller spam.
+    </p>
+    <div class="hero-cta">
+      <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Build my shelf</a>
+      <a href="#discover" class="btn btn-ghost btn-lg">Browse first</a>
+    </div>
+    <ul class="hero-points">
+      <li><b>Track</b> progress page by page</li>
+      <li><b>See</b> your streak and yearly goal</li>
+      <li><b>Understand</b> every recommendation</li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="stack-card s1"></div>
+    <div class="stack-card s2"></div>
+    <div class="stack-card s3">
+      <span class="fake-badge">92% match</span>
+      <span class="fake-line w80"></span>
+      <span class="fake-line w60"></span>
+      <span class="fake-reason">Because you read a lot of Epic Fantasy.</span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if g.user and recommendations %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Picked for you, {{ g.user['username'] }}</h2>
+      <p class="muted">
+        Scored against your {{ profile.book_count }} shelved book{{ '' if profile.book_count == 1 else 's' }}.
+        Every card explains itself.
+      </p>
+    </div>
+    <a href="{{ url_for('library') }}" class="btn btn-ghost btn-sm">My library</a>
+  </div>
+
+  {% if top_categories %}
+  <div class="taste-chips">
+    <span class="muted">Your taste profile:</span>
+    {% for cat in top_categories %}<span class="chip">{{ cat }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="grid">
+    {% for rec in recommendations %}
+      {{ book_card(rec.book, shelved={}, rec=rec) }}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if g.user and not recommendations %}
+<section class="section">
+  <div class="empty-state">
+    <h2>Your shelves are empty</h2>
+    <p>Add three or four books you have loved and the recommendations below will
+       rearrange themselves around your taste.</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" id="discover">
+  <div class="section-head">
+    <div>
+      <h2>What are you in the mood for?</h2>
+      <p class="muted">Pick a feeling instead of a genre.</p>
+    </div>
+  </div>
+  <div class="mood-grid">
+    {% for m in moods %}
+      <a class="mood-tile mood-{{ m.slug }}" href="{{ url_for('mood', slug=m.slug) }}">
+        <span class="mood-label">{{ m.label }}</span>
+        <span class="mood-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if fallback %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Well-loved starting points</h2>
+      <p class="muted">Highly rated across eight genres &mdash; shelve a few to train your feed.</p>
+    </div>
+  </div>
+  <div class="grid">
+    {% for book in fallback %}{{ book_card(book, shelved) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if not g.user %}
+<section class="section how">
+  <h2>How the recommendations work</h2>
+  <ol class="how-steps">
+    <li>
+      <span class="step-n">1</span>
+      <h3>You shelve books</h3>
+      <p>Want to read, reading, or finished &mdash; with a rating once you are done.</p>
+    </li>
+    <li>
+      <span class="step-n">2</span>
+      <h3>We build a taste profile</h3>
+      <p>Weighted by shelf and rating: a 5-star finish counts far more than a maybe-someday. Low ratings count <em>against</em> that genre.</p>
+    </li>
+    <li>
+      <span class="step-n">3</span>
+      <h3>Candidates get scored</h3>
+      <p>Genre fit, author affinity, rating confidence, typical book length, and era &mdash; combined into one match score.</p>
+    </li>
+    <li>
+      <span class="step-n">4</span>
+      <h3>You see the reasoning</h3>
+      <p>Every suggestion shows its score breakdown. Disagree? Rate it down and the profile shifts.</p>
+    </li>
+  </ol>
+</section>
+{% endif %}
+
+{% endblock %}

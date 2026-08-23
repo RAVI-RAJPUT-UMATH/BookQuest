@@ -1,0 +1,8 @@
+{
+  // Load .env into integrated-terminal sessions. The app itself does not need
+  // this (app.py calls load_dotenv() at import time), but enabling it silences
+  // the extension's mismatch warning and makes GOOGLE_BOOKS_API_KEY / SECRET_KEY
+  // available to ad-hoc commands you type in the terminal.
+  "python.terminal.useEnvFile": true,
+  "python.envFile": "${workspaceFolder}/.env"
+}

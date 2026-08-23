@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import library_row with context %}
+
+{% block title %}My library &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>My library</h2>
+      <p class="muted">{{ counts.want + counts.reading + counts.finished }} books shelved</p>
+    </div>
+    <a href="{{ url_for('stats_page') }}" class="btn btn-ghost btn-sm">Reading stats</a>
+  </div>
+
+  <div class="tabs" role="tablist">
+    {% for key, label in shelves.items() %}
+      <a role="tab" aria-selected="{{ 'true' if active == key else 'false' }}"
+         class="tab {{ 'is-active' if active == key }}"
+         href="{{ url_for('library', shelf=key) }}">
+        {{ label }} <span class="tab-count">{{ counts[key] }}</span>
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if items %}
+    <div class="lib-list">
+      {% for item in items %}{{ library_row(item) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Nothing on &ldquo;{{ shelves[active] }}&rdquo; yet</h2>
+      <p>
+        {% if active == 'reading' %}Move a book here when you start it, then log your page count to build a streak.
+        {% elif active == 'want' %}Search for something you have been meaning to read.
+        {% else %}Finish a book and rate it &mdash; ratings sharpen your recommendations most.{% endif %}
+      </p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Find books</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

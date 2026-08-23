@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import book_card with context %}
+
+{% block title %}{{ mood.label }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="mood-banner mood-{{ mood.slug }}">
+    <p class="eyebrow">Mood shelf</p>
+    <h1>{{ mood.label }}</h1>
+  </div>
+
+  {% if results %}
+    <div class="grid">
+      {% for book in results %}{{ book_card(book, shelved) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>This shelf is empty right now</h2>
+      <p>The book service did not return anything. Try again in a moment.</p>
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Back to discover</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

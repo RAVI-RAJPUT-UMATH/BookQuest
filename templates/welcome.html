@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ t('onboard.title') }} &mdash; BookQuest{% endblock %}
+
+{% block content %}
+<section class="section onboard">
+  <div class="section-head">
+    <div>
+      <h2>{{ t('onboard.title') }}</h2>
+      <p class="muted">{{ t('onboard.sub') }}</p>
+    </div>
+  </div>
+
+  <form method="post" class="onboard-form">
+    <fieldset>
+      <legend>{{ t('onboard.role') }}</legend>
+      <div class="pill-group">
+        {% for value, label in roles %}
+          <label class="pill">
+            <input type="radio" name="role" value="{{ value }}"
+                   {{ 'checked' if prefs and prefs['role'] == value }}>
+            <span>{{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="onboard-grid">
+      <label>{{ t('onboard.grade') }}
+        <select name="grade_level">
+          <option value="">&mdash;</option>
+          {% for grade in grades %}
+            <option value="{{ grade }}" {{ 'selected' if prefs and prefs['grade_level'] == grade }}>{{ grade }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>{{ t('onboard.stream') }}
+        <select name="stream">
+          {% for value, label in streams %}
+            <option value="{{ value }}" {{ 'selected' if prefs and prefs['stream'] == value }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>{{ t('onboard.language') }}
+        <select name="language">
+          {% for code, label in languages if code %}
+            <option value="{{ code }}" {{ 'selected' if prefs and prefs['language'] == code }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <fieldset>
+      <legend>{{ t('onboard.exams') }}</legend>
+      <div class="pill-group">
+        {% set chosen = (prefs['exams'].split('|') if prefs and prefs['exams'] else []) %}
+        {% for exam in exams %}
+          <label class="pill">
+            <input type="checkbox" name="exams" value="{{ exam }}"
+                   {{ 'checked' if exam in chosen }}>
+            <span>{{ exam }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="onboard-actions">
+      <button type="submit" class="btn btn-primary btn-lg">{{ t('onboard.save') }}</button>
+      <a href="{{ url_for('index') }}" class="btn btn-ghost">{{ t('onboard.skip') }}</a>
+    </div>
+    <p class="muted small">
+      This only seeds your first few recommendations. Once you shelve and rate
+      real books, those outweigh anything you pick here.
+    </p>
+  </form>
+</section>
+{% endblock %}
