@@ -2,6 +2,7 @@ Flask==3.0.3
 requests==2.32.3
 python-dotenv==1.0.1
 Werkzeug==3.0.3
+gunicorn
 
 # Optional: faster fuzzy title matching for deduplication.
 # aggregator.py falls back to stdlib difflib if this is absent, so the app
