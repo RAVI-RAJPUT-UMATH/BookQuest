@@ -340,6 +340,96 @@ def main():
     check("img tags stripped", "<img" not in clean, clean)
     check("paragraph tags kept", "<p>" in clean, clean)
 
+    print("\nCold-start feed survives a bare deployment")
+    import recommender as _rec
+    import seed_catalog as _seed
+    import aggregator as _agg2
+
+    # Reproduce a fresh hosted instance exactly: `instance/` is gitignored so
+    # the SQLite file is never deployed and `flask ingest` is a manual step,
+    # which means local_catalog is EMPTY on first boot. If the network is
+    # also unavailable (no API key, blocked egress, cold free-tier dyno) the
+    # feed had no supplier at all - and because index.html renders
+    # `{% if fallback %}`, the whole "Well-loved starting points" section
+    # silently disappeared. It worked locally and vanished in production.
+    with application.app_context():
+        _dbmod2 = __import__("db")
+        conn2 = _dbmod2.get_db()
+        conn2.execute("DELETE FROM local_catalog")
+        # search_cache too: earlier tests in this file populated it with
+        # fixture books, and `aggregator.search` serves a cache hit without
+        # consulting any source - so without this the feed came back full of
+        # test data and proved nothing about a bare deployment.
+        conn2.execute("DELETE FROM search_cache")
+        conn2.execute("DELETE FROM api_cache")
+        conn2.commit()
+
+    saved = {src.NAME: src.search for src in _agg2.SOURCES}
+    for src in _agg2.SOURCES:
+        src.search = lambda plan, limit=20, timeout=None, **kw: []
+    try:
+        with application.app_context():
+            feed = _rec.trending(limit=12)
+        check("the feed is not empty with no catalogue and no network",
+              len(feed) == 12, len(feed))
+        check("every seeded book has a title",
+              all(b.get("title") for b in feed))
+        check("every seeded book has an author",
+              all(b.get("authors") for b in feed))
+        check("no book appears twice",
+              len({b["title"] for b in feed}) == len(feed))
+        check("seeded books carry a generated cover, not a dead URL",
+              all(str(b.get("thumbnail", "")).startswith("data:")
+                  for b in feed),
+              [b.get("thumbnail", "")[:24] for b in feed][:2])
+        # A made-up rating on a card is a lie the reader cannot check.
+        check("no ratings are fabricated",
+              all(not b.get("avg_rating") for b in feed),
+              [b.get("avg_rating") for b in feed][:4])
+        check("seeded books never claim to be readable",
+              all(b.get("access_level") == "metadata_only" for b in feed),
+              [b.get("access_level") for b in feed][:3])
+
+        # And the section actually renders. A SIGNED-OUT client, because a
+        # logged-in user with a shelf correctly gets personalised
+        # recommendations instead of the fallback - checking that here would
+        # assert the wrong branch.
+        anon = application.test_client()
+        page = anon.get("/").get_data(as_text=True)
+        check("the section renders on a bare deployment",
+              "Well-loved" in page)
+    finally:
+        for src in _agg2.SOURCES:
+            src.search = saved[src.NAME]
+
+    check("the seed list is big enough to fill a feed",
+          len(_seed.SEED_BOOKS) >= 24, len(_seed.SEED_BOOKS))
+    check("the seed list spreads across categories",
+          len({c for _t, _a, _y, c in _seed.SEED_BOOKS}) >= 8)
+
+    # The bug behind the 0.0s failure: a thread spawned from a request does
+    # not inherit the Flask app context, so aggregator.search -> get_db() ->
+    # current_app raised in every worker and the pool came back empty.
+    print("\nRemote fan-out runs inside an app context")
+    seen_ctx = []
+
+    def _ctx_probe(query, limit=24, **kw):
+        from flask import has_app_context
+        seen_ctx.append(has_app_context())
+        return [], {}
+
+    real_search = _agg2.search
+    _agg2.search = _ctx_probe
+    try:
+        with application.app_context():
+            _rec._trending_remote(12)
+        check("every worker had an app context", seen_ctx and all(seen_ctx),
+              seen_ctx)
+        check("all seeds were attempted",
+              len(seen_ctx) == len(_rec.TRENDING_SEEDS), len(seen_ctx))
+    finally:
+        _agg2.search = real_search
+
     print("\nFront-end chrome")
     import i18n as _i18n
 

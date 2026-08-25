@@ -313,6 +313,40 @@ typeahead.
 
 ---
 
+## Deploying
+
+There is a `render.yaml` blueprint at the repo root. The one line that
+matters is in the build command:
+
+```
+flask ingest all
+```
+
+**Without it a deployed instance boots with an empty database.** `instance/`
+is gitignored, so the SQLite file is never committed, and ingest is a manual
+step. On the first deploy that produced a real, confusing bug: the
+"Well-loved starting points" section on the home page **disappeared
+entirely** in production while working perfectly on the developer machine,
+because `index.html` renders it as `{% if fallback %}` and the fallback had
+no supplier.
+
+Two things now prevent that:
+
+- The build runs `flask ingest all`, so the 400k-row catalogue is present and
+  the home page and typeahead are fast.
+- `seed_catalog.py` is a committed list of ~36 well-known books used when the
+  catalogue is empty *and* the network is unavailable. Measured, that path
+  renders the section in **0.11 s with no network at all**. It carries no
+  fabricated ratings and no remote cover URLs — covers are generated
+  locally by `covers.py`.
+
+Set `SECRET_KEY` in the environment (the blueprint generates one). Sessions
+silently reset on every deploy if it is left at the insecure in-code default.
+`GOOGLE_BOOKS_API_KEY` is optional; without it search still works through the
+other seven sources.
+
+---
+
 ## How do I actually get the PDF?
 
 The honest answer is that it depends on the source, and no amount of

@@ -19,6 +19,8 @@ from concurrent.futures import (
     ThreadPoolExecutor, TimeoutError, as_completed,
 )
 
+from flask import current_app
+
 import aggregator
 
 # ---------------------------------------------------------------------------
@@ -465,46 +467,86 @@ TRENDING_DEADLINE = 12.0
 
 
 def trending(limit=12):
-    """Fallback shelf for brand-new users: a spread of well-loved staples.
+    """Cold-start feed for visitors with an empty shelf.
 
-    Served from the local catalogue, which is the whole point. The previous
-    implementation ran the eight seeds below as *sequential* federated
-    searches, each one a fan-out across eight sources under an 8.5s deadline.
-    Measured, that made the cold homepage take **55 seconds** - on the first
-    page a new visitor ever sees. Warm it was 0.02s, which is precisely why
-    nobody noticed.
+    Three suppliers, tried in order, because the first two can each be
+    entirely absent in a real deployment and this is the first thing a new
+    visitor sees:
 
-    The local table already holds 130k books with a working cover, a real
-    rating and a genre label. A genre sampler has no reason to be live.
+      1. `local_catalog` - 400k rows with covers and ratings. Instant, but
+         only present if `flask ingest` has been run. `instance/` is
+         gitignored, so a hosted instance boots with it empty.
+      2. The built-in seed list - a few kilobytes, committed, always there.
+      3. A live federated fan-out - richest, but needs the network, a Google
+         key, and seconds of patience.
+
+    The section used to vanish completely when 1 and 3 both failed, because
+    the template renders `{% if fallback %}`. It worked locally (catalogue
+    ingested) and showed nothing at all on the deployed site. Step 2 is what
+    makes that impossible.
     """
     from sources import local as loc_src
+    import seed_catalog
 
     try:
         local = loc_src.trending(limit=limit)
     except Exception:
         local = []
     if local:
-        books = []
-        for raw in local:
-            card = raw.to_card()
-            card["seed_category"] = (raw.categories or [""])[0]
-            books.append(card)
-        return books
+        return [_seeded_card(raw) for raw in local]
 
-    # No local catalogue (ingest never run). Fall back to the network, but
-    # concurrently and under one deadline rather than eight in a row.
+    # No catalogue. Try the network, but never block the page on it.
+    remote = _trending_remote(limit)
+    if len(remote) >= limit:
+        return remote
+
+    # Top up (or fully replace) from the built-in list, so the feed is never
+    # empty regardless of network or ingest state.
+    have = {b["title"] for b in remote}
+    for raw in seed_catalog.raw_books(limit=limit * 2):
+        if len(remote) >= limit:
+            break
+        if raw.title in have:
+            continue
+        have.add(raw.title)
+        remote.append(_seeded_card(raw))
+    return remote[:limit]
+
+
+def _seeded_card(raw):
+    card = raw.to_card()
+    card["seed_category"] = (raw.categories or [""])[0]
+    return card
+
+
+def _trending_remote(limit):
+    """The genre fan-out. Returns [] rather than raising, ever.
+
+    Runs the seeds concurrently under one deadline instead of eight in a row
+    (which measured 55s cold). Each worker pushes its own app context: a
+    thread started from a request does NOT inherit one, so `aggregator.search`
+    -> `get_db()` -> `current_app` raised "Working outside of application
+    context" in every worker. Every seed failed in 0.0s, the pool came back
+    empty, and the section disappeared - the exact deployment bug this
+    docstring exists to prevent a repeat of.
+    """
+    try:
+        app = current_app._get_current_object()
+    except Exception:
+        return []          # no app context at all: nothing sane to do
+
+    def run(seed):
+        with app.app_context():
+            return seed, aggregator.search('subject:"{}"'.format(seed), 6)
+
     pool = {}
-    with ThreadPoolExecutor(max_workers=len(TRENDING_SEEDS)) as executor:
-        futures = {
-            executor.submit(aggregator.search,
-                            'subject:"{}"'.format(seed), 6): seed
-            for seed in TRENDING_SEEDS
-        }
+    executor = ThreadPoolExecutor(max_workers=len(TRENDING_SEEDS))
+    try:
+        futures = [executor.submit(run, seed) for seed in TRENDING_SEEDS]
         try:
             for future in as_completed(futures, timeout=TRENDING_DEADLINE):
-                seed = futures[future]
                 try:
-                    found, _ = future.result()
+                    seed, (found, _meta) = future.result()
                 except Exception:
                     continue
                 for book in (b.to_card() for b in found):
@@ -512,7 +554,11 @@ def trending(limit=12):
                         book["seed_category"] = seed
                         pool[book["volume_id"]] = book
         except TimeoutError:
-            pass          # whatever arrived in time is the feed
+            pass           # whatever arrived in time is the feed
+    finally:
+        # Not a `with` block: __exit__ waits for every in-flight future and
+        # would defeat the deadline entirely.
+        executor.shutdown(wait=False, cancel_futures=True)
 
     books = sorted(pool.values(), key=lambda b: -_quality_score(b))
     return books[:limit]

@@ -1,0 +1,54 @@
+# Render Blueprint for BookQuest.
+#
+# Deploy with this file at the repo root: Render > New > Blueprint.
+# Everything below can also be typed into the dashboard by hand; the file
+# exists so the settings are version-controlled instead of remembered.
+
+services:
+  - type: web
+    name: bookquest
+    runtime: python
+    plan: free
+    region: singapore          # closest to the intended audience
+
+    # `flask ingest all` is the important part. Without it the deployed site
+    # boots with an EMPTY local_catalog, because `instance/` is gitignored
+    # and the SQLite file is never committed. That is what made the
+    # "Well-loved starting points" section vanish on the deployed site while
+    # working locally, and it also leaves the typeahead with no local layer
+    # so every keystroke waits on Google (measured 3.09s median).
+    #
+    # Build and runtime share a filesystem on Render, so a database built
+    # here is present when the app starts. It is rebuilt on every deploy,
+    # which is correct: it is derived from the CSVs, not user data.
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r requirements.txt
+      flask ingest all
+
+    # gunicorn, not `python app.py`. The __main__ block starts Flask's
+    # development server with debug=True, which on a public host means an
+    # interactive debugger and a working code-execution console.
+    #
+    # 2 workers on the free plan's 512MB: the FTS5 index is on disk, not in
+    # memory, so workers stay small. `--timeout 120` because a cold
+    # federated search legitimately takes up to ~12s and the 30s default
+    # would kill slower ones mid-flight.
+    startCommand: gunicorn app:app --workers 2 --timeout 120 --bind 0.0.0.0:$PORT
+
+    envVars:
+      # Generated once by Render and kept. Sessions silently reset on every
+      # deploy if this is left to the insecure in-code default.
+      - key: SECRET_KEY
+        generateValue: true
+
+      # Optional. Without it the app falls back to Google's anonymous quota,
+      # which is exhausted most of the time - search still works through the
+      # other seven sources, just with thinner metadata.
+      - key: GOOGLE_BOOKS_API_KEY
+        sync: false
+
+      - key: PYTHON_VERSION
+        value: "3.12"
+
+    healthCheckPath: /
