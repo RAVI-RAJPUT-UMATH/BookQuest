@@ -62,10 +62,21 @@
       const btn = $('[data-usermenu]');
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
+    // The language panel used to close only by pressing its own button
+    // again, which on a phone reads as a stuck menu: you tap the page, the
+    // panel stays, and it overlaps whatever you were aiming at.
+    $$('.langmenu-panel').forEach((panel) => {
+      if (panel === except) return;
+      panel.hidden = true;
+      const trigger = panel.parentElement.querySelector('[data-langmenu]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
   }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.shelf-picker') && !e.target.closest('.usermenu')) {
+    if (!e.target.closest('.shelf-picker') &&
+        !e.target.closest('.usermenu') &&
+        !e.target.closest('.langmenu')) {
       closeDropdowns();
     }
   });
@@ -694,6 +705,7 @@
   }
 
   $$('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
     btn.addEventListener('click', () => {
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
@@ -722,10 +734,36 @@
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const open = !panel.hidden;
+      closeDropdowns(open ? null : panel);
       panel.hidden = open;
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
   });
+
+  // ==========================================================================
+  // Sticky-bar height
+  // --------------------------------------------------------------------------
+  // The bar is one row wide and two rows tall on a phone, and the second row
+  // grows if the font scales up, so the offset cannot be a constant. The
+  // reader toolbar, in-page anchors and the drawer's top padding all read
+  // --topbar-h; this keeps it honest.
+  // ==========================================================================
+
+  const topbar = $('.topbar');
+
+  function measureTopbar() {
+    if (!topbar) return;
+    const h = Math.round(topbar.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--topbar-h', h + 'px');
+  }
+
+  measureTopbar();
+  window.addEventListener('resize', measureTopbar);
+  window.addEventListener('orientationchange', measureTopbar);
+  // Webfonts land after first paint and can add a pixel or two to the bar.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureTopbar).catch(() => { /* ignore */ });
+  }
 
   // ==========================================================================
   // Mobile navigation drawer
@@ -758,6 +796,14 @@
   // Following a link inside the drawer should close it, otherwise it stays
   // open over the page that just loaded on a back-navigation.
   $$('.topnav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+
+  // Opening any bar dropdown while the drawer is up would stack two overlays
+  // on a 360px screen, so the drawer yields.
+  $$('[data-theme-toggle], [data-langmenu], [data-usermenu]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (document.body.classList.contains('nav-open')) setNav(false);
+    });
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {

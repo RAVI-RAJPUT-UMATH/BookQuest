@@ -4,5 +4,6 @@
   // the extension's mismatch warning and makes GOOGLE_BOOKS_API_KEY / SECRET_KEY
   // available to ad-hoc commands you type in the terminal.
   "python.terminal.useEnvFile": true,
-  "python.envFile": "${workspaceFolder}/.env"
+  "python.envFile": "${workspaceFolder}/.env",
+  "liveServer.settings.port": 5501
 }

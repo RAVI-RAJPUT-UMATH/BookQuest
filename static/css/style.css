@@ -44,6 +44,14 @@
 
   --maxw:  1180px;
   --ease:  cubic-bezier(.16, 1, .3, 1);
+
+  /* Height of the sticky top bar. Anything that has to sit *below* it -
+     the reader toolbar, in-page anchor targets, the mobile drawer's top
+     padding - reads this instead of hard-coding a number, because the bar
+     is one row on a desktop and two on a phone. app.js measures the real
+     element and overwrites it, so the value here is only the pre-JS
+     estimate. */
+  --topbar-h: 70px;
 }
 
 /* Dark tokens live in a mixin-ish block applied from two places:
@@ -109,7 +117,11 @@
    on page load. */
 [hidden] { display: none !important; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Anchor links (#discover) would otherwise land under the sticky bar. */
+  scroll-padding-top: calc(var(--topbar-h) + 12px);
+}
 
 body {
   margin: 0;
@@ -122,6 +134,11 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* svh ignores the mobile browser's collapsing address bar, so the page
+     does not jump by 60px the first time you scroll. */
+  min-height: 100svh;
+  /* Tapping a link should not flash a grey box over a whole card. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3 {
@@ -309,6 +326,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--text); font-size: .875rem;
 }
 .usermenu-panel a:hover { background: var(--surface-2); text-decoration: none; }
+
+/* Theme, language and account: the always-visible half of the bar. On a
+   desktop this sits after the nav links exactly where the three controls
+   used to be inline; on a phone it stays in the bar while the nav links
+   move into the drawer. */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
 .menu-toggle { display: none; }
 
@@ -867,19 +895,161 @@ main { flex: 1; }
 }
 
 @media (max-width: 720px) {
-  .topbar-inner { flex-wrap: wrap; gap: 12px; }
-  .searchbar { order: 3; flex-basis: 100%; max-width: none; }
-  .topnav { margin-left: auto; }
+  /* ---- header ---------------------------------------------------------
+     Two rows on a phone: brand + controls, then a full-width search.
+
+     Grid, not wrapped flex. A wrapping flex row breaks onto a new line
+     *before* it shrinks anything, so at 360px the hamburger dropped to a
+     third row and the bar grew to 170px with half of row one empty. Two
+     explicit rows and one elastic column (the brand) make the header the
+     same shape at every phone width; only the wordmark gives ground. */
+  .topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand  actions menu"
+      "search search  search";
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+  }
+  /* justify-self, or the brand's hit area stretches across the whole
+     elastic column on a 720px tablet. */
+  .brand          { grid-area: brand; justify-self: start; min-width: 0; min-height: 44px; }
+  .topbar-actions { grid-area: actions; }
+  .menu-toggle    { grid-area: menu; }
+  .searchbar      { grid-area: search; max-width: none; min-width: 0; }
+  .brand-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 16px exactly: iOS Safari zooms the whole page in when a focused input's
+     text is smaller than that, which is what made the header look "cut off"
+     after tapping search. */
+  .searchbar input { font-size: 1rem; padding: .68em .9em .68em 2.5em; }
+  .suggest { max-height: min(58vh, 360px); }
+
+  /* ---- content --------------------------------------------------------- */
+  .section { padding: 26px 16px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 16px; }
-  .lib-row { grid-template-columns: 56px 1fr; }
+  /* A tile in the narrow grid cannot hold "Add to shelf" and "Read" side by
+     side: the trigger is a nowrap button, so instead of shrinking it pushed
+     its chevron ~37px past the card, which cascaded up into 20px of
+     horizontal scroll on the whole document. They stack full-width. The
+     overflow guard is deliberate belt-and-braces - a longer translated
+     shelf label ("पढ़ रहे हैं") must clip inside its own button
+     rather than widen the page. */
+  .card-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+  .card-actions .btn { justify-content: center; }
+  .card-actions .shelf-trigger { justify-content: space-between; }
+  .shelf-picker, .shelf-trigger { min-width: 0; max-width: 100%; }
+  .shelf-trigger { overflow: hidden; }
+
+  .lib-row { grid-template-columns: 56px 1fr; gap: 14px; padding: 14px; }
   .lib-cover img { width: 56px; }
   .lib-side { grid-column: 1 / -1; min-width: 0; }
-  .detail-hero { grid-template-columns: 1fr; }
+  .detail { padding: 24px 16px 48px; }
+  .detail-hero { grid-template-columns: 1fr; gap: 22px; }
   .detail-cover { max-width: 190px; }
+  .detail-section { margin-top: 34px; padding-top: 24px; }
+  .detail-actions .shelf-picker { min-width: 0; width: 100%; }
   .stat-goal { flex-direction: column; text-align: center; }
+  .stat-card, .stat-tile { padding: 18px; }
   .bar-row { grid-template-columns: 1fr; gap: 5px; }
   .bar-value { text-align: left; }
-  .section { padding: 30px 16px; }
+  .mood-banner { padding: 26px 20px; }
+  .mood-tile { padding: 18px 16px; }
+  .auth-wrap { padding: 32px 16px; gap: 26px; }
+  .auth-card { padding: 24px 20px; }
+  .empty-state { padding: 40px 20px; }
+  .onboard-form, .curate-form { padding: 18px 16px; }
+  .footer-inner { flex-direction: column; padding: 24px 16px; }
+  .reader-shell { padding: 16px 16px 60px; }
+  .format-btn { flex: 1 1 140px; min-width: 0; }
+  .avail-panel, .get-book { padding: 15px; }
+
+  /* A tab strip that scrolls sideways reads as a phone app; wrapping onto
+     two rows just made the page taller for no gain. */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* A hidden scrollbar needs some other hint that the strip continues, or
+       a half-cut "Finished" just looks broken. */
+    mask-image: linear-gradient(to right, #000 86%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; }
+}
+
+/* Phones proper. Below this width a three-column grid of covers leaves
+   thumbnails too small to read, and an auto-fill grid flips to a single
+   288px column - one enormous cover per row. Two up, always. */
+@media (max-width: 560px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card-body { padding: 11px 12px 13px; }
+  .card-title { font-size: .875rem; }
+  .card-author, .card-alt-title { font-size: .78rem; }
+
+  /* Full-bleed primary actions - a 90px button floating in a 320px row is
+     the classic "desktop layout squeezed down" tell. */
+  .hero-cta { gap: 10px; }
+  .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
+  .hero { padding: 30px 16px 34px; }
+  .hero-sub { font-size: 1rem; }
+  .hero-points { gap: 6px 16px; }
+  .auth-form .btn, .onboard-actions .btn { width: 100%; justify-content: center; }
+  .onboard-actions { flex-direction: column; align-items: stretch; }
+  .reader-nav { flex-direction: column; align-items: stretch; }
+  .reader-nav .btn { justify-content: center; }
+  .goal-form { flex-wrap: wrap; }
+  .curate-grid { grid-template-columns: 1fr; }
+  .modal { padding: 14px; }
+  .modal-card { padding: 22px 18px; }
+  .signal-row { grid-template-columns: 84px 1fr 34px; gap: 9px; }
+  .section-head { gap: 12px; margin-bottom: 18px; }
+}
+
+/* The header's first row has a fixed cost: four controls plus the brand.
+   Below 430px they need trimming to stay on one row - measured, not
+   guessed: at 390px the full-size cluster overflowed by three pixels. */
+@media (max-width: 430px) {
+  .topbar-inner { gap: 8px; padding: 9px 13px; }
+  .topbar-actions { gap: 4px; }
+  .brand-text { font-size: 1.06rem; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+  .brand-mark svg { width: 18px; height: 18px; }
+  .iconbtn { min-width: 40px; height: 40px; padding: 0 8px; gap: 4px; }
+  .iconbtn svg { width: 17px; height: 17px; }
+  .avatar { width: 38px; height: 38px; }
+  .menu-toggle { width: 40px; height: 40px; padding: 0 9px; }
+}
+
+/* The narrowest phones still in real use. Type and spacing tighten here;
+   nothing is hidden or reflowed away. */
+@media (max-width: 380px) {
+  .section { padding: 22px 13px; }
+  .grid { gap: 11px; }
+  .hero { padding: 26px 13px 30px; }
+  h1 { font-size: 1.85rem; }
+  .stat-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile-num { font-size: 1.55rem; }
+  .goal-ring { width: 100px; height: 100px; }
+  .goal-num { font-size: 1.7rem; }
+  .lib-row { grid-template-columns: 48px 1fr; gap: 11px; }
+  .lib-cover img { width: 48px; }
+  .empty-state { padding: 32px 16px; }
+}
+
+/* Below 375px the wordmark and four full-size controls genuinely do not both
+   fit. The mark gives way rather than the controls: it is still the link
+   home, and shrinking touch targets to buy back forty pixels of decoration
+   is the wrong trade. */
+@media (max-width: 374px) {
+  .brand-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1045,7 +1215,7 @@ main { flex: 1; }
 .reader-shell { max-width: 780px; margin: 0 auto; padding: 20px 20px 70px; }
 
 .reader-bar {
-  position: sticky; top: 64px; z-index: 30;
+  position: sticky; top: var(--topbar-h); z-index: 30;
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 10px 0 14px;
   background: linear-gradient(var(--bg) 70%, transparent);
@@ -1157,10 +1327,11 @@ main { flex: 1; }
 .onboard-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
 
 @media (max-width: 720px) {
-  .reader-bar { top: 0; }
-  .reader-shell { padding: 12px 16px 60px; }
-  .card-actions { flex-direction: column; align-items: stretch; }
-  .reader-embed object { height: 65vh; }
+  /* .reader-bar keeps `top: var(--topbar-h)`. It used to be pinned to 0 on a
+     phone, which parked it *underneath* the two-row header. */
+  .reader-bar { gap: 10px; padding: 8px 0 12px; }
+  .reader-tools { margin-left: auto; }
+  .reader-embed object { height: 62vh; }
 }
 
 
@@ -1395,10 +1566,24 @@ main { flex: 1; }
 /* ==========================================================================
    Mobile navigation
    --------------------------------------------------------------------------
-   The hamburger button existed in base.html from the start but was
-   `display: none` at every width and had no JavaScript behind it - so on a
-   phone it rendered nothing and did nothing, while the nav links stayed
-   inline and crowded the 360px screens most of this audience is on.
+   Two things were quietly breaking the whole phone header, and both were
+   invisible on a desktop:
+
+   1. `.topbar` carries `backdrop-filter`, and a backdrop-filtered element
+      becomes the containing block for its `position: fixed` descendants.
+      `.topnav` is inside it, so the drawer's `top/right/bottom: 0` resolved
+      against the 124px-tall header instead of the viewport: the panel
+      rendered as a translucent stub in the top-right corner, showing one
+      nav link and clipping the rest. Dropping the filter below the
+      breakpoint hands the drawer back to the viewport, and a solid bar reads
+      better on a phone anyway.
+
+   2. The closed drawer sits at `translateX(100%)`, which still counts
+      towards the document's scroll width - every page had ~300px of empty
+      horizontal scroll and the content looked shoved off-centre. Clipping
+      the inline axis removes the phantom scroll without hiding anything
+      real; `clip` rather than `hidden` so it never becomes a scroll
+      container and `position: sticky` on the bar keeps working.
    ========================================================================== */
 
 .nav-scrim {
@@ -1415,6 +1600,25 @@ main { flex: 1; }
 body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
 
 @media (max-width: 720px) {
+  /* Pre-JS / no-JS fallback for the two-row bar. app.js measures the real
+     element and sets this inline, which wins over both declarations; this
+     value only has to be close enough that nothing hides under the header
+     on the first paint. */
+  :root { --topbar-h: 120px; }
+
+  html { overflow-x: clip; }
+  @supports not (overflow-x: clip) {
+    html { overflow-x: hidden; }
+  }
+
+  /* See (1) above. z-index climbs over the scrim so the hamburger - now a
+     close cross - stays tappable while the drawer is open. */
+  .topbar {
+    z-index: 90;
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+
   .menu-toggle {
     display: inline-flex;
     flex-direction: column;
@@ -1423,10 +1627,18 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
     width: 42px;
     height: 42px;
     padding: 0 10px;
+    /* The drawer is a descendant of .topbar, so it paints inside the bar's
+       stacking context and covered the very button that closes it - the
+       hamburger turned into a cross you could not press. Lifting the button
+       above the drawer's z-index (80) inside that same context fixes it
+       without pulling the drawer out of the header markup. */
+    position: relative;
+    z-index: 85;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: var(--surface);
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .menu-toggle span {
@@ -1443,59 +1655,74 @@ body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
   body.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
   body.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
+  /* The action cluster is pushed to the right edge and the hamburger sits
+     beside it. Without this the two ended up next to the brand with the
+     right half of the bar empty. */
+  .topbar-actions { margin-left: auto; }
+
   .topnav {
     position: fixed;
-    top: 0;
+    /* Below the bar, not over it: the theme, language and account controls
+       stay visible and usable while the drawer is open, and the panel reads
+       as belonging to the header rather than covering it. */
+    top: var(--topbar-h);
     right: 0;
-    bottom: 0;
-    width: min(300px, 84vw);
+    /* Sized to its links rather than stretched to the floor: three items in
+       a full-height panel read as a half-loaded screen. */
+    bottom: auto;
+    max-height: calc(100dvh - var(--topbar-h));
+    width: min(280px, 82vw);
     margin: 0;
-    padding: 76px 18px 24px;
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border-soft);
+    border-radius: 0 0 0 var(--radius);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 4px;
     background: var(--surface);
     border-left: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     transform: translateX(100%);
     transition: transform .24s var(--ease);
     overflow-y: auto;
+    overscroll-behavior: contain;
     z-index: 80;
   }
 
   body.nav-open .topnav { transform: translateX(0); }
 
+  /* A closed drawer must be unreachable by tab and by the screen reader,
+     not merely parked off-screen. */
+  body:not(.nav-open) .topnav { visibility: hidden; }
+  body.nav-open .topnav { visibility: visible; }
+
   .topnav .navlink,
   .topnav .btn {
     width: 100%;
     justify-content: flex-start;
-    padding: 12px 14px;      /* 44px+ touch targets */
+    padding: 13px 14px;      /* 46px touch targets */
     font-size: 1rem;
     border-radius: var(--radius-sm);
   }
 
+  .topnav .btn-primary { justify-content: center; margin-top: 8px; }
   .topnav .navlink:hover { background: var(--surface-2); }
 
-  /* The avatar dropdown is pointless inside a drawer that is already a
-     list, so it flattens into plain rows. */
-  .usermenu { position: static; }
-  .usermenu .avatar { display: none; }
-  .usermenu-panel[hidden] { display: block !important; }
-  .usermenu-panel {
-    position: static;
-    margin-top: 6px;
-    padding: 6px 0 0;
-    border: 0;
-    border-top: 1px solid var(--border-soft);
-    border-radius: 0;
-    box-shadow: none;
-    background: none;
-  }
+  /* Bar controls get a full 44px on touch, and the language button keeps
+     its code label - an unlabelled globe is not a language switcher. */
+  .iconbtn { min-width: 44px; height: 44px; padding: 0 10px; }
+  .avatar { width: 40px; height: 40px; font-size: 1rem; }
 
-  .langmenu { width: 100%; }
-  .langmenu > .iconbtn { width: 100%; justify-content: flex-start; padding: 12px 14px; }
-  .langmenu-panel { position: static; box-shadow: none; border: 0; padding: 0 0 0 10px; }
+  /* Right-anchored, and clamped so a panel never runs off a 320px screen. */
+  .langmenu-panel,
+  .usermenu-panel {
+    right: 0;
+    left: auto;
+    min-width: 172px;
+    max-width: calc(100vw - 24px);
+  }
+  .langmenu-panel a, .usermenu-panel a { padding: 12px 12px; font-size: .95rem; }
 }
 
 /* Wider than the breakpoint the drawer never applies, so a stale `nav-open`
