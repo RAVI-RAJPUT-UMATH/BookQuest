@@ -236,7 +236,6 @@ dataSet/
   BX-Books.csv           bulk catalogue source    -> local_catalog
   kindle_data-v2.csv     modern books + covers    -> local_catalog
   data.csv               free public-domain books -> free_books
-  ratings.csv  users.csv not yet used (collaborative filtering)
 data_links.json        which free-book links are alive (`ingest verify`)
 
 templates/
